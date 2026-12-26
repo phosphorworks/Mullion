@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Phosphor Works Team
+# SPDX-License-Identifier: CC0-1.0
+[Desktop Entry]
+Type=Application
+Name=Mullion
+GenericName=Layout Editor
+Comment=Layout editor for PlasmaZones and Phosphor
+Exec=mullion
+Icon=org.phosphor_works.Mullion
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;
+Keywords=window;tiling;zones;layout;editor;
+StartupNotify=true
+StartupWMClass=org.phosphor_works.Mullion

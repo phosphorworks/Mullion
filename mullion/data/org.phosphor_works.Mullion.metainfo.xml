@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Phosphor Works Team -->
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>org.phosphor_works.Mullion</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Mullion</name>
+  <summary>Layout editor for PlasmaZones and Phosphor</summary>
+  <developer id="org.phosphor_works">
+    <name>Phosphor Works Team</name>
+  </developer>
+  <description>
+    <p>
+      Mullion creates and edits window layouts for PlasmaZones and Phosphor.
+      Arrange zones on a canvas and adjust each zone boundary for your screens.
+    </p>
+    <p>
+      Save named layouts and share them between PlasmaZones and Phosphor.
+      Edit fixed and relative zone geometries in one workspace.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/phosphorworks/Mullion</url>
+  <url type="bugtracker">https://github.com/phosphorworks/Mullion/issues</url>
+  <url type="vcs-browser">https://github.com/phosphorworks/Mullion</url>
+  <launchable type="desktop-id">org.phosphor_works.Mullion.desktop</launchable>
+  <provides>
+    <binary>mullion</binary>
+  </provides>
+  <categories>
+    <category>Settings</category>
+    <category>DesktopSettings</category>
+  </categories>
+  <keywords>
+    <keyword>window</keyword>
+    <keyword>tiling</keyword>
+    <keyword>zones</keyword>
+    <keyword>layout</keyword>
+    <keyword>editor</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+</component>
