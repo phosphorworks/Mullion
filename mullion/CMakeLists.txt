@@ -70,10 +70,45 @@ target_link_libraries(mullion
         PhosphorPaths::PhosphorPaths
         PhosphorScreens::Core
 )
+if(MULLION_TOP_LEVEL)
+    if(IS_ABSOLUTE "${MULLION_PRIVATE_LIBDIR}")
+        set(_mullion_private_libdir_full "${MULLION_PRIVATE_LIBDIR}")
+    else()
+        set(_mullion_private_libdir_full "${CMAKE_INSTALL_PREFIX}/${MULLION_PRIVATE_LIBDIR}")
+    endif()
+    file(RELATIVE_PATH _mullion_rpath "${KDE_INSTALL_FULL_BINDIR}" "${_mullion_private_libdir_full}")
+    set_target_properties(mullion PROPERTIES
+        INSTALL_RPATH "$ORIGIN/${_mullion_rpath}"
+    )
+    phosphor_install_embedded(FOR mullion)
+
+    # License texts of what is installed: the application (GPL), MullionCore
+    # and the embedded libraries (LGPL), and the desktop and AppStream files
+    # (CC0). The icon's CC-BY-SA-4.0 text comes from branding below, and the
+    # font licenses come from phosphor-design via phosphor_install_embedded().
+    set(_mullion_license_texts GPL-3.0-or-later LGPL-2.1-or-later CC0-1.0)
+    list(TRANSFORM _mullion_license_texts PREPEND "${PROJECT_SOURCE_DIR}/LICENSES/")
+    list(TRANSFORM _mullion_license_texts APPEND ".txt")
+    install(FILES ${_mullion_license_texts} DESTINATION ${MULLION_LICENSEDIR})
+endif()
 install(TARGETS mullion RUNTIME DESTINATION ${KDE_INSTALL_BINDIR})
 
 install(FILES data/org.phosphor_works.Mullion.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES data/org.phosphor_works.Mullion.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
+
+if(MULLION_TOP_LEVEL)
+    mullion_fetch_dependency(branding)
+    include("${branding_SOURCE_DIR}/cmake/PhosphorBranding.cmake")
+    phosphor_install_brand_icons(org.phosphor_works.Mullion mullion)
+    if(NOT EXISTS "${branding_SOURCE_DIR}/LICENSE")
+        message(FATAL_ERROR
+            "branding at ${branding_SOURCE_DIR} is missing LICENSE required for CC-BY-SA-4.0.txt.")
+    endif()
+    install(FILES "${branding_SOURCE_DIR}/LICENSE"
+        DESTINATION ${MULLION_LICENSEDIR}
+        RENAME CC-BY-SA-4.0.txt
+    )
+endif()
 
 if(MULLION_TOP_LEVEL AND BUILD_TESTING)
     add_subdirectory(tests)

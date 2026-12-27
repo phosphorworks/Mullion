@@ -221,40 +221,54 @@ set_target_properties(MullionCore PROPERTIES
     VISIBILITY_INLINES_HIDDEN ON
 )
 
-install(TARGETS MullionCore
-    EXPORT MullionCoreTargets
-    LIBRARY DESTINATION ${KDE_INSTALL_LIBDIR}
-    ARCHIVE DESTINATION ${KDE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${KDE_INSTALL_BINDIR}
-)
-install(DIRECTORY include/MullionCore
-    DESTINATION ${KDE_INSTALL_INCLUDEDIR}
-)
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/mullioncore_export.h"
-    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/MullionCore
-)
-install(EXPORT MullionCoreTargets
-    FILE MullionCoreTargets.cmake
-    NAMESPACE MullionCore::
-    DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/MullionCore
-)
+if(PHOSPHOR_EMBED_APP)
+    if(NOT DEFINED MULLION_PRIVATE_LIBDIR)
+        if(NOT COMMAND phosphor_embedded_dirs)
+            find_package(PhosphorPaths CONFIG REQUIRED)
+        endif()
+        phosphor_embedded_dirs(LIBDIR MULLION_PRIVATE_LIBDIR)
+    endif()
+    set_target_properties(MullionCore PROPERTIES INSTALL_RPATH "$ORIGIN")
+    install(TARGETS MullionCore
+        LIBRARY DESTINATION ${MULLION_PRIVATE_LIBDIR}
+        NAMELINK_SKIP
+    )
+else()
+    install(TARGETS MullionCore
+        EXPORT MullionCoreTargets
+        LIBRARY DESTINATION ${KDE_INSTALL_LIBDIR}
+        ARCHIVE DESTINATION ${KDE_INSTALL_LIBDIR}
+        RUNTIME DESTINATION ${KDE_INSTALL_BINDIR}
+    )
+    install(DIRECTORY include/MullionCore
+        DESTINATION ${KDE_INSTALL_INCLUDEDIR}
+    )
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/mullioncore_export.h"
+        DESTINATION ${KDE_INSTALL_INCLUDEDIR}/MullionCore
+    )
+    install(EXPORT MullionCoreTargets
+        FILE MullionCoreTargets.cmake
+        NAMESPACE MullionCore::
+        DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/MullionCore
+    )
 
-include(CMakePackageConfigHelpers)
-configure_package_config_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/MullionCoreConfig.cmake.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfig.cmake"
-    INSTALL_DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/MullionCore
-)
-write_basic_package_version_file(
-    "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfigVersion.cmake"
-    VERSION ${MULLIONCORE_VERSION}
-    COMPATIBILITY SameMajorVersion
-)
-install(FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfig.cmake"
-    "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfigVersion.cmake"
-    DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/MullionCore
-)
+    include(CMakePackageConfigHelpers)
+    configure_package_config_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/MullionCoreConfig.cmake.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfig.cmake"
+        INSTALL_DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/MullionCore
+    )
+    write_basic_package_version_file(
+        "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfigVersion.cmake"
+        VERSION ${MULLIONCORE_VERSION}
+        COMPATIBILITY SameMajorVersion
+    )
+    install(FILES
+        "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfig.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/MullionCoreConfigVersion.cmake"
+        DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/MullionCore
+    )
+endif()
 
 # Tests
 
