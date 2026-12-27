@@ -1,16 +1,17 @@
 # SPDX-FileCopyrightText: 2026 Phosphor Works Team
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Mullion: Layout editor for PlasmaZones and Phosphor. It builds on phosphor-libs, the commit
-# cmake/MullionDependencies.cmake pins.
+# Mullion: Layout editor for PlasmaZones and Phosphor. It builds on phosphor-libs
+# and phosphor-engine-libs, at the commits cmake/MullionDependencies.cmake pins.
 #
-# Standalone (`cmake --workflow --preset dev`) this tree adds phosphor-libs and
-# then its own code. An app or the workspace superbuild that adds it as a
-# subproject has added phosphor-libs already, and its pin is the one in use.
+# Standalone (`cmake --workflow --preset dev`) this tree adds phosphor-libs,
+# phosphor-engine-libs, and then its own code. An app or the workspace
+# superbuild that adds it as a subproject has added those trees already, and
+# its pins are the ones in use.
 
-# 3.23: the phosphor-libs tree added below asks for it (target_sources with
-# FILE_SET). The presets (CMakePresets.json) need 3.25.
-cmake_minimum_required(VERSION 3.23)
+# 3.24: phosphor-engine-libs and phosphor-components ask for it. The presets
+# (CMakePresets.json) need 3.25.
+cmake_minimum_required(VERSION 3.24)
 
 project(Mullion VERSION 0.1.0 LANGUAGES C CXX)
 
@@ -35,7 +36,7 @@ if(MULLION_TOP_LEVEL)
 endif()
 
 if(NOT DEFINED QT_MIN_VERSION)
-    set(QT_MIN_VERSION "6.10.0")
+    set(QT_MIN_VERSION "6.11.0")
 endif()
 if(NOT DEFINED KF_MIN_VERSION)
     set(KF_MIN_VERSION "6.26.0")
@@ -79,6 +80,7 @@ endif()
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/MullionDependencies.cmake")
 mullion_add_phosphor_libs()
+mullion_add_phosphor_engine_libs()
 # The suite folder's name (PHOSPHOR_SUITE_DIRECTORY_NAME) and the shared test
 # helpers (PhosphorTestIsolation, PhosphorTestPch) come from phosphor-libs.
 include("${PHOSPHOR_LIBS_CMAKE_DIR}/PhosphorSuite.cmake")
@@ -89,6 +91,10 @@ add_subdirectory(libs/mullion-core)
 add_subdirectory(mullion)
 
 if(MULLION_TOP_LEVEL)
+    if(BUILD_TESTING)
+        include(PhosphorTestIsolation)
+        phosphor_check_test_isolation(SOCKET_VARIABLES MULLION_SOCKET)
+    endif()
     feature_summary(WHAT REQUIRED_PACKAGES_FOUND REQUIRED_PACKAGES_NOT_FOUND
                          OPTIONAL_PACKAGES_FOUND OPTIONAL_PACKAGES_NOT_FOUND
                     FATAL_ON_MISSING_REQUIRED_PACKAGES)

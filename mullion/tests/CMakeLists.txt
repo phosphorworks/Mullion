@@ -12,7 +12,7 @@ function(mullion_add_test _name)
     set_target_properties(${_name} PROPERTIES AUTOMOC ON)
     target_link_libraries(${_name} PRIVATE Qt6::Test Qt6::Qml Qt6::Quick mullion_uiplugin)
     add_test(NAME ${_name} COMMAND ${_name})
-    phosphor_apply_test_isolation(${_name})
+    phosphor_apply_test_isolation(${_name} SOCKET_VARIABLES MULLION_SOCKET)
     phosphor_append_test_environment(${_name} "QT_QPA_PLATFORM=offscreen")
 endfunction()
 
