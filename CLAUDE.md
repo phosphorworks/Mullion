@@ -38,14 +38,15 @@ icon).
 
 ## Build and test
 
-- `cmake --workflow --preset dev` configures into `build/`, builds phosphor-libs and this tree, and tests. Follow
-  `phosphor-works:build` for the memory cap, jobs and warnings.
+- `cmake --workflow --preset dev` configures into `build/`, builds phosphor-libs, phosphor-engine-libs and this tree,
+  and tests. Follow `phosphor-works:build` for the memory cap, jobs and warnings.
 - CI is the shared C++ CI of the workspace repository (`cpp-ci.yml`): the `dev` preset on Arch, with a warning
   failing the build, and clang-format and qmlformat on every tracked file. There is no flake yet, so the Nix jobs are
   off. Add `flake.nix` and `nix/package.nix` and drop `nix: false` from `ci.yml` to turn them on.
-- `cmake/MullionDependencies.cmake` pins the phosphor-libs commit (VERSION, URL, FILE and SHA256, changed together)
-  and CPM.cmake. `-DCPM_phosphor-libs_SOURCE=<dir>` builds against a local checkout, and the workspace superbuild
-  (`cmake --workflow --preset dev` in `../workspace`) builds it with every sibling library.
+- `cmake/MullionDependencies.cmake` pins the phosphor-libs, phosphor-engine-libs and phosphor-components commits
+  (VERSION, URL, FILE and SHA256, changed together) and CPM.cmake. `-DCPM_<library>_SOURCE=<dir>` builds against a
+  local checkout, and the workspace superbuild (`cmake --workflow --preset dev` in `../workspace`) builds it with
+  every sibling library.
 
 ## Rules
 

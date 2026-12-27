@@ -24,8 +24,8 @@ cmake --install build-release
 cmake --workflow --preset dev
 ```
 
-This command configures into `build/`, builds and runs the tests. It needs CMake 3.25, Ninja, Qt 6.10 and the KDE
-Extra CMake Modules. The first configure downloads the pinned phosphor-libs.
+This command configures into `build/`, builds and runs the tests. It needs CMake 3.25, Ninja, Qt 6.11 and the KDE
+Extra CMake Modules. The first configure downloads the pinned phosphor-libs and phosphor-engine-libs.
 
 ## Contributing
 
