@@ -32,6 +32,7 @@ icon).
 | `mullion/tests/` | Qt Test cases of the application, offscreen |
 | `mullion/data/` | The `.desktop` file and the AppStream metadata, which install with the program |
 | `libs/mullion-core/` | `MullionCore`: code that another program could use, as a library of its own (`LGPL-2.1-or-later`) |
+| `flake.nix`, `nix/` | The Nix flake and package recipes (`nix/package.nix`, `nix/phosphor-libs.nix`) |
 
 - A new library in `libs/` has the shape of `libs/mullion-core`: its own `CMakeLists.txt`, `project()`, `include/`,
   `src/`, `tests/` and find_package config. Add it in the root `CMakeLists.txt` before the application.
@@ -40,13 +41,12 @@ icon).
 
 - `cmake --workflow --preset dev` configures into `build/`, builds phosphor-libs, phosphor-engine-libs,
   phosphor-components and this tree, and tests. Follow `phosphor-works:build` for the memory cap, jobs and warnings.
-- CI is the shared C++ CI of the workspace repository (`cpp-ci.yml`): the `dev` preset on Arch, with a warning
-  failing the build, and clang-format and qmlformat on every tracked file. There is no flake yet, so the Nix jobs are
-  off. Add `flake.nix` and `nix/package.nix` and drop `nix: false` from `ci.yml` to turn them on.
-- `cmake/MullionDependencies.cmake` pins the phosphor-libs, phosphor-engine-libs and phosphor-components commits
-  (VERSION, URL, FILE and SHA256, changed together) and CPM.cmake. `-DCPM_<library>_SOURCE=<dir>` builds against a
-  local checkout, and the workspace superbuild (`cmake --workflow --preset dev` in `../workspace`) builds it with
-  every sibling library.
+- CI uses the shared C++ CI of the workspace repository (`cpp-ci.yml`). It runs Arch builds (GCC and Clang),
+  format checks, pin parity, and Nix builds and tests from `flake.nix`.
+- `cmake/MullionDependencies.cmake` pins the phosphor-libs, phosphor-engine-libs and phosphor-components commits, the
+  branding release (VERSION, URL, FILE and SHA256, changed together) and CPM.cmake. Keep the same archive hashes in
+  `nix/package.nix`. `-DCPM_<library>_SOURCE=<dir>` builds against a local checkout, and the workspace superbuild
+  (`cmake --workflow --preset dev` in `../workspace`) builds it with every sibling library.
 
 ## Rules
 

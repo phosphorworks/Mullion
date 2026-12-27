@@ -79,14 +79,24 @@ if(QT_KNOWN_POLICY_QTP0004)
     qt_policy(SET QTP0004 NEW)
 endif()
 
+if(MULLION_TOP_LEVEL)
+    set(PHOSPHOR_EMBED_APP "mullion")
+    set(PHOSPHOR_ENGINE_LIBS_CLIENT_ONLY ON CACHE BOOL "" FORCE)
+endif()
+
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/MullionDependencies.cmake")
 mullion_add_phosphor_libs()
-mullion_add_phosphor_engine_libs()
-mullion_add_phosphor_components()
-# The suite folder's name (PHOSPHOR_SUITE_DIRECTORY_NAME) and the shared test
-# helpers (PhosphorTestIsolation, PhosphorTestPch) come from phosphor-libs.
+# The suite folder's name (PHOSPHOR_SUITE_DIRECTORY_NAME), the embedded install
+# helpers, and the shared test helpers (PhosphorTestIsolation, PhosphorTestPch)
+# come from phosphor-libs. Included before subproject libraries that call
+# phosphor_install_* directly.
 include("${PHOSPHOR_LIBS_CMAKE_DIR}/PhosphorSuite.cmake")
 list(APPEND CMAKE_MODULE_PATH "${PHOSPHOR_LIBS_CMAKE_DIR}")
+mullion_add_phosphor_engine_libs()
+mullion_add_phosphor_components()
+if(MULLION_TOP_LEVEL)
+    phosphor_embedded_dirs(LIBDIR MULLION_PRIVATE_LIBDIR LICENSEDIR MULLION_LICENSEDIR)
+endif()
 
 # The application's own libraries, then the application.
 add_subdirectory(libs/mullion-core)

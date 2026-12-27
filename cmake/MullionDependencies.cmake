@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # What Mullion builds from that is not in this repository, each pinned to one
-# archive by version, URL and SHA-256: phosphor-libs, phosphor-engine-libs, and
-# phosphor-components. The phosphor-libs tree pins its own third-party sources
-# (Luau, jsoncons) in its cmake/PhosphorDependencies.cmake, at the commit
-# pinned here.
+# archive by version, URL and SHA-256: phosphor-libs, phosphor-engine-libs,
+# phosphor-components, and the suite's branding release. The phosphor-libs tree
+# pins its own third-party sources (Luau, jsoncons) in its
+# cmake/PhosphorDependencies.cmake, at the commit pinned here.
 #
 # An app or superbuild that adds this tree as a subproject has added these
 # libraries already, from its own pins, and the mullion_add_* macros then use
@@ -51,33 +51,40 @@ if(NOT PHOSPHOR_FORGE)
 endif()
 
 # ─── Pins ────────────────────────────────────────────────────────────────────
-set(MULLION_DEPS phosphor-libs phosphor-engine-libs phosphor-components)
+set(MULLION_DEPS phosphor-libs phosphor-engine-libs phosphor-components branding)
 
 # The phosphor-libs commit (LGPL-2.1-or-later, phosphorworks/phosphor-libs)
 # Mullion builds against. A commit, not a release, so VERSION is
 # the commit hash.
-set(MULLION_DEP_phosphor-libs_VERSION "cab1347cb3586a0190e4a838a86df76fbe6bc2d2")
-set(MULLION_DEP_phosphor-libs_URL "${PHOSPHOR_FORGE}/phosphor-libs/archive/cab1347cb3586a0190e4a838a86df76fbe6bc2d2.tar.gz")
-set(MULLION_DEP_phosphor-libs_FILE "phosphor-libs-cab1347cb3586a0190e4a838a86df76fbe6bc2d2.tar.gz")
-set(MULLION_DEP_phosphor-libs_SHA256 "0074f90ae476cdb56bbef8a4e9665592ea6daaf6a807b59e0e1eb87a3cae70d0")
+set(MULLION_DEP_phosphor-libs_VERSION "d917be9b9d98de7bde53e11567b045247af158e7")
+set(MULLION_DEP_phosphor-libs_URL "${PHOSPHOR_FORGE}/phosphor-libs/archive/d917be9b9d98de7bde53e11567b045247af158e7.tar.gz")
+set(MULLION_DEP_phosphor-libs_FILE "phosphor-libs-d917be9b9d98de7bde53e11567b045247af158e7.tar.gz")
+set(MULLION_DEP_phosphor-libs_SHA256 "9b3f143d12986f4fdcb0e2e47ad4bfadc0a806da55a60e1aac69435ea176d992")
 
 # The phosphor-engine-libs commit (LGPL-2.1-or-later,
 # phosphorworks/phosphor-engine-libs): PhosphorPlacementIpc, PhosphorZones and
 # PhosphorEngine. Added as a subproject after phosphor-libs so it builds on
 # this tree's phosphor-libs.
-set(MULLION_DEP_phosphor-engine-libs_VERSION "9e5b979ee1e2ffe3e583f75296de19ff8f6153c4")
-set(MULLION_DEP_phosphor-engine-libs_URL "${PHOSPHOR_FORGE}/phosphor-engine-libs/archive/9e5b979ee1e2ffe3e583f75296de19ff8f6153c4.tar.gz")
-set(MULLION_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-9e5b979ee1e2ffe3e583f75296de19ff8f6153c4.tar.gz")
-set(MULLION_DEP_phosphor-engine-libs_SHA256 "85029ed9f2cb020e4afdaeb5f4c026e14c87d88efa59cd132bbebaf354bae1a1")
+set(MULLION_DEP_phosphor-engine-libs_VERSION "d3ab92d82bfb11c2be819162bbbebdd29536d94b")
+set(MULLION_DEP_phosphor-engine-libs_URL "${PHOSPHOR_FORGE}/phosphor-engine-libs/archive/d3ab92d82bfb11c2be819162bbbebdd29536d94b.tar.gz")
+set(MULLION_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-d3ab92d82bfb11c2be819162bbbebdd29536d94b.tar.gz")
+set(MULLION_DEP_phosphor-engine-libs_SHA256 "3ba38e77a2ca4174b81dbc5b8e91df955f73e93d84ba903071abd8ed2f6bd6cb")
 
 # The phosphor-components commit (LGPL-2.1-or-later,
 # phosphorworks/phosphor-components): Phosphor.Design and Phosphor.Components
 # QML modules. Added as a subproject after phosphor-libs so it builds on this
 # tree's phosphor-libs.
-set(MULLION_DEP_phosphor-components_VERSION "d9687c6f85e7aec3e6bc0254d6d31390c8ae5455")
-set(MULLION_DEP_phosphor-components_URL "${PHOSPHOR_FORGE}/phosphor-components/archive/d9687c6f85e7aec3e6bc0254d6d31390c8ae5455.tar.gz")
-set(MULLION_DEP_phosphor-components_FILE "phosphor-components-d9687c6f85e7aec3e6bc0254d6d31390c8ae5455.tar.gz")
-set(MULLION_DEP_phosphor-components_SHA256 "00a0a6db58808a002a3fdc6994889963397dbcb6a400c1d3a27ed968c6f843d8")
+set(MULLION_DEP_phosphor-components_VERSION "a9abc27545e5c7161d13715d4949b79741b94cc1")
+set(MULLION_DEP_phosphor-components_URL "${PHOSPHOR_FORGE}/phosphor-components/archive/a9abc27545e5c7161d13715d4949b79741b94cc1.tar.gz")
+set(MULLION_DEP_phosphor-components_FILE "phosphor-components-a9abc27545e5c7161d13715d4949b79741b94cc1.tar.gz")
+set(MULLION_DEP_phosphor-components_SHA256 "908bdf3e35b445e710cddadf8aae24e855436650a6184e1348417e876174ee36")
+
+# The suite's branding release (CC-BY-SA-4.0, phosphorworks/branding):
+# Mullion's icon, installed from it with its cmake/PhosphorBranding.cmake.
+set(MULLION_DEP_branding_VERSION "0.5.0")
+set(MULLION_DEP_branding_URL "${PHOSPHOR_FORGE}/branding/releases/download/v0.5.0/phosphor-branding-0.5.0.tar.gz")
+set(MULLION_DEP_branding_FILE "phosphor-branding-0.5.0.tar.gz")
+set(MULLION_DEP_branding_SHA256 "414151761e9d1f4ba3e0a822c4fce51c23686472ac4a7141fde835e1f600edf8")
 
 # CPM.cmake itself, the same release phosphor-libs pins, so that tree uses
 # this copy.
@@ -180,6 +187,10 @@ if(CMAKE_SCRIPT_MODE_FILE)
 endif()
 
 # ─── Configure mode ──────────────────────────────────────────────────────────
+set(PHOSPHOR_DEPS_ARCHIVES "" CACHE PATH
+    "Directory holding the pinned dependency archives, for an offline build. Empty: download with CPM")
+set(PHOSPHOR_LIBS_GIT_REF "" CACHE STRING
+    "Build phosphor-libs from this git branch, tag or commit instead of the pinned archive. Empty: the pin")
 
 macro(_mullion_ensure_cpm)
     if(NOT COMMAND CPMAddPackage)
@@ -207,6 +218,10 @@ macro(_mullion_ensure_cpm)
     endif()
 endmacro()
 
+if(NOT PHOSPHOR_DEPS_ARCHIVES AND NOT COMMAND CPMAddPackage)
+    _mullion_ensure_cpm()
+endif()
+
 # _mullion_extract_pinned(<name> <out_dir>): verifies and unpacks the archive
 # pinned as <name> from PHOSPHOR_DEPS_ARCHIVES into the build tree.
 function(_mullion_extract_pinned name out_dir)
@@ -223,10 +238,54 @@ function(_mullion_extract_pinned name out_dir)
     endif()
     set(_root "${CMAKE_BINARY_DIR}/_phosphor_deps")
     set(_dest "${_root}/${name}-${MULLION_DEP_${name}_VERSION}")
-    _mullion_extract("${_archive}" "${_dest}"
-        "${_root}/.${name}-${MULLION_DEP_${name}_VERSION}-${_have}")
+    set(_stamp "${_root}/.${name}-${MULLION_DEP_${name}_VERSION}-${_have}")
+    if(NOT EXISTS "${_stamp}")
+        file(GLOB _stale_stamps "${_root}/.${name}-${MULLION_DEP_${name}_VERSION}-*")
+        if(_stale_stamps)
+            file(REMOVE ${_stale_stamps})
+        endif()
+    endif()
+    _mullion_extract("${_archive}" "${_dest}" "${_stamp}")
     set(${out_dir} "${_dest}" PARENT_SCOPE)
 endfunction()
+
+# mullion_fetch_dependency(<name>)
+#
+# Makes the pinned archive <name> (one of MULLION_DEPS) available and sets
+# <name>_SOURCE_DIR in the caller's scope to its unpacked tree. Only fetches
+# the source. What to build or install from it is the caller's business.
+function(mullion_fetch_dependency name)
+    if(NOT name IN_LIST MULLION_DEPS)
+        message(FATAL_ERROR "mullion_fetch_dependency: '${name}' is not pinned in ${CMAKE_CURRENT_FUNCTION_LIST_FILE}")
+    endif()
+    if(PHOSPHOR_DEPS_ARCHIVES)
+        _mullion_extract_pinned(${name} _dest)
+        set(${name}_SOURCE_DIR "${_dest}" PARENT_SCOPE)
+        return()
+    endif()
+    set(CPM_USE_LOCAL_PACKAGES OFF)
+    set(CPM_LOCAL_PACKAGES_ONLY OFF)
+    CPMAddPackage(NAME ${name}
+                  URL "${MULLION_DEP_${name}_URL}"
+                  URL_HASH SHA256=${MULLION_DEP_${name}_SHA256}
+                  DOWNLOAD_ONLY YES)
+    if(NOT IS_DIRECTORY "${${name}_SOURCE_DIR}")
+        message(FATAL_ERROR "CPM gave no source tree for ${name} ${MULLION_DEP_${name}_VERSION} "
+                            "(${name}_SOURCE_DIR is '${${name}_SOURCE_DIR}'). "
+                            "Check CPM_${name}_SOURCE and CPM_SOURCE_CACHE.")
+    endif()
+    set(${name}_SOURCE_DIR "${${name}_SOURCE_DIR}" PARENT_SCOPE)
+endfunction()
+
+option(PHOSPHOR_LIBS_INSTALLED
+    "Link an installed phosphor-libs, built from the pinned commit, instead of building the pinned tree" OFF)
+
+set(MULLION_PHOSPHOR_PACKAGES
+    PhosphorAnimation PhosphorAudio PhosphorCompositor PhosphorConfig PhosphorControl PhosphorDBus PhosphorFsLoader
+    PhosphorGeometry PhosphorIdentity PhosphorIpc PhosphorLayer PhosphorLayoutApi PhosphorOverlay PhosphorPaths
+    PhosphorPointer PhosphorProtocol PhosphorRegistry PhosphorRendering PhosphorRules PhosphorScreens
+    PhosphorScripting PhosphorServiceIdle PhosphorShaders PhosphorShellPatterns PhosphorShortcuts PhosphorSurface
+    PhosphorSurfaceQuick PhosphorSurfaces PhosphorWayland)
 
 # mullion_add_phosphor_libs()
 #
@@ -237,15 +296,20 @@ macro(mullion_add_phosphor_libs)
     # Asked of a target, not of PHOSPHOR_LIBS_CMAKE_DIR: that is a cache entry,
     # so it outlives the configure that set it, and a reconfigure would take a
     # stale one for a tree that is not added this time.
-    if(TARGET PhosphorAnimation)
+    if(TARGET PhosphorAnimation::PhosphorAnimation AND TARGET PhosphorIpc::PhosphorIpcCore)
         # An app or superbuild added phosphor-libs before this tree.
+    elseif(PHOSPHOR_LIBS_INSTALLED)
+        foreach(_m_package IN LISTS MULLION_PHOSPHOR_PACKAGES)
+            find_package(${_m_package} CONFIG REQUIRED)
+        endforeach()
+        message(STATUS "Mullion: links installed phosphor-libs in ${PhosphorPaths_DIR}")
+        mullion_fetch_dependency(phosphor-libs)
+        set(PHOSPHOR_LIBS_CMAKE_DIR "${phosphor-libs_SOURCE_DIR}/cmake")
     elseif(PHOSPHOR_DEPS_ARCHIVES)
         _mullion_extract_pinned(phosphor-libs _m_dest)
         add_subdirectory("${_m_dest}" "${CMAKE_BINARY_DIR}/_deps/phosphor-libs-build")
     else()
         _mullion_ensure_cpm()
-        set(PHOSPHOR_LIBS_GIT_REF "" CACHE STRING
-            "Build phosphor-libs from this git branch, tag or commit instead of the pinned archive. Empty: the pin")
         if(PHOSPHOR_LIBS_GIT_REF)
             CPMAddPackage(NAME phosphor-libs
                           GIT_REPOSITORY "${PHOSPHOR_FORGE}/phosphor-libs.git"
@@ -298,26 +362,27 @@ endmacro()
 
 # mullion_add_phosphor_components()
 #
-# Adds the phosphor-components tree as a subproject after phosphor-libs so it
-# builds on this tree's phosphor-libs.
+# Adds Phosphor.Design and Phosphor.Style from the pinned phosphor-components
+# tree as static QML modules. A build that holds those targets already (the
+# workspace superbuild) keeps the ones it has. libs/phosphor-components is not
+# added, so Mullion installs no phosphor-components translations.
 macro(mullion_add_phosphor_components)
     if(NOT TARGET PhosphorAnimation::PhosphorAnimation)
         message(FATAL_ERROR "mullion_add_phosphor_components() needs phosphor-libs added first "
                             "(mullion_add_phosphor_libs)")
     endif()
-    if(TARGET PhosphorComponents::PhosphorComponentsQml)
+    if(TARGET PhosphorDesign::PhosphorDesignQml AND TARGET PhosphorStyle::PhosphorStyleQml)
         # An app or superbuild added phosphor-components before this tree.
-    elseif(PHOSPHOR_DEPS_ARCHIVES)
-        _mullion_extract_pinned(phosphor-components phosphor-components_SOURCE_DIR)
-        add_subdirectory("${phosphor-components_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/_deps/phosphor-components-build")
     else()
-        _mullion_ensure_cpm()
-        CPMAddPackage(NAME phosphor-components
-                      URL "${MULLION_DEP_phosphor-components_URL}"
-                      URL_HASH SHA256=${MULLION_DEP_phosphor-components_SHA256})
+        mullion_fetch_dependency(phosphor-components)
+        set(PHOSPHOR_COMPONENTS_QML_INSTALL OFF)
+        add_subdirectory("${phosphor-components_SOURCE_DIR}/libs/phosphor-design"
+                         "${CMAKE_BINARY_DIR}/_deps/phosphor-design-build" EXCLUDE_FROM_ALL)
+        add_subdirectory("${phosphor-components_SOURCE_DIR}/libs/phosphor-style"
+                         "${CMAKE_BINARY_DIR}/_deps/phosphor-style-build" EXCLUDE_FROM_ALL)
     endif()
-    if(NOT TARGET PhosphorComponents::PhosphorComponentsQml)
+    if(NOT TARGET PhosphorDesign::PhosphorDesignQml OR NOT TARGET PhosphorStyle::PhosphorStyleQml)
         message(FATAL_ERROR "phosphor-components at ${phosphor-components_SOURCE_DIR} defines no "
-                            "PhosphorComponents::PhosphorComponentsQml")
+                            "PhosphorDesign::PhosphorDesignQml or PhosphorStyle::PhosphorStyleQml")
     endif()
 endmacro()
