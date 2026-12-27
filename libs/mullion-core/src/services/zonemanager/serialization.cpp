@@ -7,7 +7,6 @@
 #include "../../helpers/VariantParsing.h"
 
 #include <MullionCore/EditorConstants.h>
-#include <MullionCore/EditorGapsModel.h>
 
 #include <PhosphorZones/ZoneJsonKeys.h>
 
@@ -113,9 +112,8 @@ QString ZoneManager::addZoneFromMap(const QVariantMap& zoneData, bool allowIdReu
         zone[PhosphorZones::ZoneJsonKeys::BorderRadius] = zoneData[PhosphorZones::ZoneJsonKeys::BorderRadius].toInt();
     }
     if (zoneData.contains(PhosphorZones::ZoneJsonKeys::OverlayDisplayMode)) {
-        const auto parsedMode = VariantParsing::readExactInt(zoneData[PhosphorZones::ZoneJsonKeys::OverlayDisplayMode]);
         zone[PhosphorZones::ZoneJsonKeys::OverlayDisplayMode] =
-            parsedMode ? EditorGapsModel::clampOverride(*parsedMode, GapDefaults::OverlayDisplayModeMax) : -1;
+            VariantParsing::parseOverlayDisplayMode(zoneData[PhosphorZones::ZoneJsonKeys::OverlayDisplayMode]);
     }
 
     const QString useCustomColorsKey = QString::fromLatin1(PhosphorZones::ZoneJsonKeys::UseCustomColors);

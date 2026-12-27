@@ -4,6 +4,7 @@
 #include <MullionCore/EditorController.h>
 
 #include "../Logging.h"
+#include "../helpers/VariantParsing.h"
 
 #include <MullionCore/EditorConstants.h>
 #include <MullionCore/SnappingService.h>
@@ -268,20 +269,26 @@ void EditorController::updateZoneAppearance(const QString& zoneId, const QString
         return;
     }
 
-    const QVariant oldValue = zone.value(propertyName);
-    if (oldValue == value) {
+    QVariant normalizedValue = value;
+    QVariant oldValue = zone.value(propertyName);
+    if (propertyName.compare(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode, Qt::CaseInsensitive) == 0) {
+        normalizedValue = VariantParsing::parseOverlayDisplayMode(value);
+        oldValue =
+            VariantParsing::parseOverlayDisplayMode(zone.value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode));
+    }
+    if (oldValue == normalizedValue) {
         return;
     }
 
     const bool enablesCustomColors =
-        propertyName.compare(::PhosphorZones::ZoneJsonKeys::UseCustomColors, Qt::CaseInsensitive) == 0 && value.toBool()
-        && !oldValue.toBool();
+        propertyName.compare(::PhosphorZones::ZoneJsonKeys::UseCustomColors, Qt::CaseInsensitive) == 0
+        && normalizedValue.toBool() && !oldValue.toBool();
     if (enablesCustomColors) {
         m_undoController->beginMacro(tr("Change Zone Appearance"));
     }
 
     auto* command = new UpdateZoneAppearanceCommand(QPointer<ZoneManager>(m_zoneManager), zoneId, propertyName,
-                                                    oldValue, value, QString());
+                                                    oldValue, normalizedValue, QString());
     m_undoController->push(command);
 
     if (enablesCustomColors) {

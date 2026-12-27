@@ -823,6 +823,24 @@ private Q_SLOTS:
         QCOMPARE(controller.getZoneById(zoneLowId).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(),
                  -1);
     }
+
+    void ipcSettledTracksInitialConnectionOutcome()
+    {
+        // Offline controller with empty socket path is settled immediately.
+        EditorController offline(QString{});
+        QVERIFY(offline.isIpcSettled());
+        QVERIFY(!offline.isConnected());
+
+        // Live server settles once connected and emits ipcSettledChanged.
+        FakePlacementServer server;
+        QVERIFY(server.start());
+        EditorController online(server.socketPath);
+        QVERIFY(!online.isIpcSettled());
+        QSignalSpy settledSpy(&online, &EditorController::ipcSettledChanged);
+        QTRY_VERIFY(online.isIpcSettled());
+        QVERIFY(online.isConnected());
+        QCOMPARE(settledSpy.count(), 1);
+    }
 };
 
 QTEST_MAIN(TestEditorControllerIpc)

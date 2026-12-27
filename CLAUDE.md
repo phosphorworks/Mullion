@@ -28,7 +28,7 @@ icon).
 | Folder | What it is |
 | --- | --- |
 | `mullion/src/` | The program: `main.cpp` sets the application up and loads the window |
-| `mullion/qml/` | The `Mullion` QML module (`mullion_ui`, a static library that the program and the tests link). List every QML file in its `qt_add_qml_module` |
+| `mullion/qml/` | The `org.phosphor_works.mullion` QML module (`mullion_ui`, a static library that the program and the tests link). List every QML file in its `qt_add_qml_module` |
 | `mullion/tests/` | Qt Test cases of the application, offscreen |
 | `mullion/data/` | The `.desktop` file and the AppStream metadata, which install with the program |
 | `libs/mullion-core/` | `MullionCore`: code that another program could use, as a library of its own (`LGPL-2.1-or-later`) |
@@ -38,8 +38,8 @@ icon).
 
 ## Build and test
 
-- `cmake --workflow --preset dev` configures into `build/`, builds phosphor-libs, phosphor-engine-libs and this tree,
-  and tests. Follow `phosphor-works:build` for the memory cap, jobs and warnings.
+- `cmake --workflow --preset dev` configures into `build/`, builds phosphor-libs, phosphor-engine-libs,
+  phosphor-components and this tree, and tests. Follow `phosphor-works:build` for the memory cap, jobs and warnings.
 - CI is the shared C++ CI of the workspace repository (`cpp-ci.yml`): the `dev` preset on Arch, with a warning
   failing the build, and clang-format and qmlformat on every tracked file. There is no flake yet, so the Nix jobs are
   off. Add `flake.nix` and `nix/package.nix` and drop `nix: false` from `ci.yml` to turn them on.

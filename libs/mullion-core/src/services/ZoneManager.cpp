@@ -4,6 +4,7 @@
 #include <MullionCore/ZoneManager.h>
 
 #include "../Logging.h"
+#include "../helpers/VariantParsing.h"
 
 #include <MullionCore/EditorConstants.h>
 #include <MullionCore/ZoneAutoFiller.h>
@@ -311,6 +312,7 @@ QVariantMap ZoneManager::createZone(const QString& name, int number, qreal x, qr
     zone[PhosphorZones::ZoneJsonKeys::BorderRadius] = PhosphorZones::ZoneDefaults::BorderRadius;
     zone[PhosphorZones::ZoneJsonKeys::UseCustomColors] = false;
     zone[PhosphorZones::ZoneJsonKeys::GeometryMode] = 0;
+    zone[PhosphorZones::ZoneJsonKeys::OverlayDisplayMode] = -1;
     return zone;
 }
 
@@ -469,7 +471,12 @@ void ZoneManager::updateZoneAppearance(const QString& zoneId, const QString& pro
         normalizedKey = QString::fromLatin1(PhosphorZones::ZoneJsonKeys::OverlayDisplayMode);
     }
 
-    zone[normalizedKey] = value;
+    QVariant storedValue = value;
+    if (normalizedKey == PhosphorZones::ZoneJsonKeys::OverlayDisplayMode) {
+        storedValue = VariantParsing::parseOverlayDisplayMode(value);
+    }
+
+    zone[normalizedKey] = storedValue;
     m_zones.replace(index, zone);
 
     emitZoneSignal(SignalType::ColorChanged, zoneId);

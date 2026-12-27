@@ -3,6 +3,8 @@
 
 #include <MullionCore/EditorController.h>
 
+#include "../helpers/VariantParsing.h"
+
 #include <MullionCore/BatchOperationScope.h>
 #include <MullionCore/EditorConstants.h>
 #include <MullionCore/UndoController.h>
@@ -423,14 +425,23 @@ void EditorController::updateSelectedZonesAppearance(const QString& propertyName
         return;
     }
 
+    const bool isOverlayMode =
+        propertyName.compare(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode, Qt::CaseInsensitive) == 0;
+    QVariant normalizedValue = value;
+    if (isOverlayMode) {
+        normalizedValue = VariantParsing::parseOverlayDisplayMode(value);
+    }
+
     QMap<QString, QVariant> oldValues;
     bool anyChanged = false;
     for (const QString& zoneId : m_selectedZoneIds) {
         const QVariantMap zone = m_zoneManager->getZoneById(zoneId);
         if (!zone.isEmpty()) {
-            const QVariant oldVal = zone.value(propertyName);
+            const QVariant oldVal = isOverlayMode ? QVariant(VariantParsing::parseOverlayDisplayMode(
+                                                        zone.value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode)))
+                                                  : zone.value(propertyName);
             oldValues[zoneId] = oldVal;
-            if (oldVal != value) {
+            if (oldVal != normalizedValue) {
                 anyChanged = true;
             }
         }
@@ -441,7 +452,7 @@ void EditorController::updateSelectedZonesAppearance(const QString& propertyName
 
     QStringList enabling;
     if (propertyName.compare(::PhosphorZones::ZoneJsonKeys::UseCustomColors, Qt::CaseInsensitive) == 0
-        && value.toBool()) {
+        && normalizedValue.toBool()) {
         for (auto it = oldValues.constBegin(); it != oldValues.constEnd(); ++it) {
             if (!it.value().toBool()) {
                 enabling.append(it.key());
@@ -454,7 +465,7 @@ void EditorController::updateSelectedZonesAppearance(const QString& propertyName
     }
 
     auto* command = new BatchUpdateAppearanceCommand(QPointer<ZoneManager>(m_zoneManager), m_selectedZoneIds,
-                                                     propertyName, oldValues, value, text);
+                                                     propertyName, oldValues, normalizedValue, text);
     m_undoController->push(command);
 
     if (!enabling.isEmpty()) {

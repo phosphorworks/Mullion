@@ -117,7 +117,10 @@ EditorController::EditorController(QString ipcSocketPath, QObject* parent)
     connect(m_ipcClient, &EditorIpcClient::connectedChanged, this, &EditorController::connectedChanged);
     connect(m_ipcClient, &EditorIpcClient::ready, this, &EditorController::onIpcReady);
     connect(m_ipcClient, &EditorIpcClient::disconnected, this, &EditorController::onIpcDisconnected);
-    connect(m_ipcClient, &EditorIpcClient::initialSettled, this, &EditorController::flushPendingStartupTasks);
+    connect(m_ipcClient, &EditorIpcClient::initialSettled, this, [this]() {
+        flushPendingStartupTasks();
+        Q_EMIT ipcSettledChanged();
+    });
     connect(m_ipcClient, &EditorIpcClient::eventReceived, this, &EditorController::onIpcEvent);
 
     const auto watchScreen = [this](QScreen* screen) {
@@ -355,6 +358,11 @@ void EditorController::setLoading(bool loading)
 bool EditorController::isConnected() const
 {
     return m_ipcClient && m_ipcClient->isConnected();
+}
+
+bool EditorController::isIpcSettled() const
+{
+    return !m_ipcClient || m_ipcClient->hasInitialResult();
 }
 
 bool EditorController::isSaved() const

@@ -3,6 +3,9 @@
 
 #pragma once
 
+#include <MullionCore/EditorConstants.h>
+#include <MullionCore/EditorGapsModel.h>
+
 #include <QMetaType>
 #include <QVariant>
 
@@ -60,6 +63,12 @@ namespace Mullion::VariantParsing {
         return std::nullopt;
     }
     return static_cast<int>(parsed);
+}
+
+[[nodiscard]] inline int parseOverlayDisplayMode(const QVariant& value)
+{
+    const auto parsed = readExactInt(value);
+    return parsed ? EditorGapsModel::clampOverride(*parsed, GapDefaults::OverlayDisplayModeMax) : -1;
 }
 
 } // namespace Mullion::VariantParsing

@@ -632,6 +632,70 @@ private Q_SLOTS:
         QCOMPARE(padSpy.count(), 0);
         QCOMPARE(outerSpy.count(), 0);
     }
+
+    void updateZoneAppearanceClampsOverlayDisplayModeWithUndo()
+    {
+        ZoneManager manager;
+        const QString id = manager.addZone(0.0, 0.0, 0.5, 1.0);
+        QVERIFY(!id.isEmpty());
+        QCOMPARE(manager.getZoneById(id).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), -1);
+
+        manager.updateZoneAppearance(id, QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), 99);
+        QCOMPARE(manager.getZoneById(id).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 1);
+
+        manager.updateZoneAppearance(id, QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), -5);
+        QCOMPARE(manager.getZoneById(id).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), -1);
+
+        manager.updateZoneAppearance(id, QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), 0);
+        QCOMPARE(manager.getZoneById(id).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 0);
+
+        // Controller path clamps, skips no-ops, and round-trips through undo/redo.
+        EditorController controller(QString{});
+        controller.createNewLayout();
+        const QString z1 = controller.addZone(0.0, 0.0, 0.5, 1.0);
+        controller.undoController()->clear();
+
+        controller.updateZoneAppearance(z1, QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), -1);
+        QVERIFY(!controller.undoController()->canUndo());
+
+        controller.updateZoneAppearance(z1, QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), 42);
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 1);
+        QVERIFY(controller.undoController()->canUndo());
+
+        controller.undoController()->undo();
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), -1);
+
+        controller.undoController()->redo();
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 1);
+
+        // Invalid/non-exact values fall back to -1.
+        controller.updateZoneAppearance(z1, QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), 0.5);
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), -1);
+        controller.updateZoneAppearance(z1, QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode),
+                                        QStringLiteral("not-an-int"));
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), -1);
+
+        // Multi-select batch path clamps, skips no-ops, and round-trips through undo/redo.
+        const QString z2 = controller.addZone(0.5, 0.0, 0.5, 1.0);
+        controller.setSelectedZoneIds({z1, z2});
+        controller.undoController()->clear();
+
+        controller.updateSelectedZonesAppearance(QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), -5);
+        QVERIFY(!controller.undoController()->canUndo());
+
+        controller.updateSelectedZonesAppearance(QString(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode), 99);
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 1);
+        QCOMPARE(controller.getZoneById(z2).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 1);
+        QVERIFY(controller.undoController()->canUndo());
+
+        controller.undoController()->undo();
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), -1);
+        QCOMPARE(controller.getZoneById(z2).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), -1);
+
+        controller.undoController()->redo();
+        QCOMPARE(controller.getZoneById(z1).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 1);
+        QCOMPARE(controller.getZoneById(z2).value(::PhosphorZones::ZoneJsonKeys::OverlayDisplayMode).toInt(), 1);
+    }
 };
 
 QTEST_MAIN(TestZoneManagerZOrder)

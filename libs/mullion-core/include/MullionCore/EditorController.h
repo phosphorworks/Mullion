@@ -67,6 +67,7 @@ class MULLIONCORE_EXPORT EditorController : public QObject
     Q_PROPERTY(bool saving READ isSaving NOTIFY savingChanged)
     Q_PROPERTY(bool loading READ isLoading NOTIFY loadingChanged)
     Q_PROPERTY(bool connected READ isConnected NOTIFY connectedChanged)
+    Q_PROPERTY(bool ipcSettled READ isIpcSettled NOTIFY ipcSettledChanged)
 
     // Snapping settings
     Q_PROPERTY(bool gridSnappingEnabled READ gridSnappingEnabled WRITE setGridSnappingEnabled NOTIFY
@@ -174,6 +175,8 @@ class MULLIONCORE_EXPORT EditorController : public QObject
     Q_PROPERTY(bool canPaste READ canPaste NOTIFY canPasteChanged)
     Q_PROPERTY(Mullion::UndoController* undoController READ undoController CONSTANT)
     Q_PROPERTY(int maxLayoutNameLength READ maxLayoutNameLength CONSTANT)
+    Q_PROPERTY(qreal minZoneSize READ minZoneSize CONSTANT)
+    Q_PROPERTY(int minFixedZoneSize READ minFixedZoneSize CONSTANT)
 
 public:
     explicit EditorController(QObject* parent = nullptr);
@@ -185,12 +188,12 @@ public:
     /// Flush any debounced editor-settings patch before process exit.
     ///
     /// PhosphorIpc::IpcClient writes over QLocalSocket on the Qt event loop
-    /// and exposes no synchronous flush. Call this while the event loop is
-    /// still running (for example from QCoreApplication::aboutToQuit before
-    /// tearing down the window and destroying EditorController) so pending
-    /// settings.set frames leave the socket before ~EditorController() closes
-    /// the connection. Calling this while the controller stays alive tracks
-    /// in-flight keys and errors identically to timer-driven flushes.
+    /// and exposes no synchronous flush. Call this while the event loop runs
+    /// (for example on editorClosed and QCoreApplication::aboutToQuit).
+    /// Then run a brief bounded QCoreApplication::processEvents() pass before
+    /// ~EditorController() closes the socket so queued frames transmit first.
+    /// Calling this while the controller stays alive tracks in-flight keys and
+    /// errors identically to timer-driven flushes.
     void flushEditorSettingsForShutdown();
 
     [[nodiscard]] bool previewMode() const;
@@ -226,6 +229,7 @@ public:
     [[nodiscard]] bool isSaving() const;
     [[nodiscard]] bool isLoading() const;
     [[nodiscard]] bool isConnected() const;
+    [[nodiscard]] bool isIpcSettled() const;
     [[nodiscard]] bool gridSnappingEnabled() const;
     [[nodiscard]] bool edgeSnappingEnabled() const;
     [[nodiscard]] qreal snapIntervalX() const;
@@ -265,6 +269,16 @@ public:
     [[nodiscard]] static constexpr int maxLayoutNameLength()
     {
         return MaxLayoutNameLength;
+    }
+
+    [[nodiscard]] static constexpr qreal minZoneSize()
+    {
+        return EditorConstants::MinZoneSize;
+    }
+
+    [[nodiscard]] static constexpr int minFixedZoneSize()
+    {
+        return EditorConstants::MinFixedZoneSize;
     }
 
     // Label font getters
@@ -532,6 +546,7 @@ Q_SIGNALS:
     void savingChanged();
     void loadingChanged();
     void connectedChanged();
+    void ipcSettledChanged();
     void gridSnappingEnabledChanged();
     void edgeSnappingEnabledChanged();
     void snapIntervalXChanged();
