@@ -13,10 +13,12 @@ namespace Mullion {
 
 PasteZonesCommand::PasteZonesCommand(QPointer<ZoneManager> zoneManager, const QVariantList& zonesData,
                                      const QString& text, QUndoCommand* parent)
-    : BaseZoneCommand(
-          zoneManager,
-          text.isEmpty() ? QCoreApplication::translate("Mullion::Undo", "Paste %1 Zones").arg(zonesData.count()) : text,
-          parent)
+    : BaseZoneCommand(zoneManager,
+                      !text.isEmpty() ? text
+                          : zonesData.count() == 1
+                          ? QCoreApplication::translate("Mullion::Undo", "Paste Zone")
+                          : QCoreApplication::translate("Mullion::Undo", "Paste %n Zones", nullptr, zonesData.count()),
+                      parent)
     , m_zonesData(zonesData)
 {
     for (const QVariant& zoneVar : zonesData) {

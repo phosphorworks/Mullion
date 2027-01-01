@@ -119,7 +119,8 @@ void EditorController::cutZones(const QStringList& zoneIds)
     copyZones(zoneIds);
 
     {
-        BatchOperationScope scope(m_undoController, m_zoneManager, tr("Cut %1 Zones").arg(zoneIds.count()));
+        BatchOperationScope scope(m_undoController, m_zoneManager,
+                                  zoneIds.count() == 1 ? tr("Cut Zone") : tr("Cut %n Zones", nullptr, zoneIds.count()));
         for (const QString& zoneId : zoneIds) {
             deleteZone(zoneId);
         }
@@ -224,7 +225,8 @@ QStringList EditorController::pasteZones(bool withOffset)
     }
 
     auto* command = new PasteZonesCommand(QPointer<ZoneManager>(m_zoneManager), addedZones,
-                                          tr("Paste %1 Zones").arg(addedZones.count()));
+                                          addedZones.count() == 1 ? tr("Paste Zone")
+                                                                  : tr("Paste %n Zones", nullptr, addedZones.count()));
     m_undoController->push(command);
 
     setSelectedZoneIdsDirect(addedZoneIds);

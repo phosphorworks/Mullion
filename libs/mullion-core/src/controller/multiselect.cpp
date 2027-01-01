@@ -27,7 +27,9 @@ void EditorController::deleteSelectedZones()
     const QStringList zonesToDelete = m_selectedZoneIds;
 
     {
-        BatchOperationScope scope(m_undoController, m_zoneManager, tr("Delete %1 Zones").arg(zonesToDelete.count()));
+        BatchOperationScope scope(m_undoController, m_zoneManager,
+                                  zonesToDelete.count() == 1 ? tr("Delete Zone")
+                                                             : tr("Delete %n Zones", nullptr, zonesToDelete.count()));
         for (const QString& zoneId : zonesToDelete) {
             deleteZone(zoneId);
         }
@@ -52,7 +54,7 @@ QStringList EditorController::duplicateSelectedZones()
 
     {
         BatchOperationScope scope(m_undoController, m_zoneManager,
-                                  tr("Duplicate %1 Zones").arg(zonesToDuplicate.count()));
+                                  tr("Duplicate %n Zones", nullptr, zonesToDuplicate.count()));
         for (const QString& zoneId : zonesToDuplicate) {
             const QString newId = duplicateZone(zoneId);
             if (!newId.isEmpty()) {
@@ -91,7 +93,7 @@ bool EditorController::moveSelectedZones(int direction, qreal step)
     }
 
     {
-        BatchOperationScope scope(m_undoController, m_zoneManager, tr("Move %1 Zones").arg(zonesToMove.count()));
+        BatchOperationScope scope(m_undoController, m_zoneManager, tr("Move %n Zones", nullptr, zonesToMove.count()));
         for (const auto& pair : zonesToMove) {
             const QString& zoneId = pair.first;
             const QVariantMap& zone = pair.second;
@@ -171,7 +173,8 @@ bool EditorController::resizeSelectedZones(int direction, qreal step)
     }
 
     {
-        BatchOperationScope scope(m_undoController, m_zoneManager, tr("Resize %1 Zones").arg(zonesToResize.count()));
+        BatchOperationScope scope(m_undoController, m_zoneManager,
+                                  tr("Resize %n Zones", nullptr, zonesToResize.count()));
         for (const auto& pair : zonesToResize) {
             const QString& zoneId = pair.first;
             const QVariantMap& zone = pair.second;
@@ -370,7 +373,7 @@ void EditorController::endMultiZoneDrag(bool commit)
             restoreStarts = !moved;
 
             if (m_undoController && moved) {
-                m_undoController->beginMacro(tr("Move %1 Zones").arg(m_dragInitialPositions.count()));
+                m_undoController->beginMacro(tr("Move %n Zones", nullptr, m_dragInitialPositions.count()));
 
                 for (auto it = m_dragInitialPositions.constBegin(); it != m_dragInitialPositions.constEnd(); ++it) {
                     if (it.key() == m_dragPrimaryZoneId) {
@@ -459,7 +462,7 @@ void EditorController::updateSelectedZonesAppearance(const QString& propertyName
             }
         }
     }
-    const QString text = tr("Update Appearance for %1 Zones").arg(m_selectedZoneIds.count());
+    const QString text = tr("Update Appearance for %n Zones", nullptr, m_selectedZoneIds.count());
     if (!enabling.isEmpty()) {
         m_undoController->beginMacro(text);
     }
