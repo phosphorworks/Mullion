@@ -14,12 +14,13 @@ BatchUpdateAppearanceCommand::BatchUpdateAppearanceCommand(QPointer<ZoneManager>
                                                            const QMap<QString, QVariant>& oldValues,
                                                            const QVariant& newValue, const QString& text,
                                                            QUndoCommand* parent)
-    : BaseZoneCommand(
-          zoneManager,
-          text.isEmpty()
-              ? QCoreApplication::translate("Mullion::Undo", "Update Appearance for %1 Zones").arg(zoneIds.count())
-              : text,
-          parent)
+    : BaseZoneCommand(zoneManager,
+                      !text.isEmpty() ? text
+                          : zoneIds.count() == 1
+                          ? QCoreApplication::translate("Mullion::Undo", "Update Appearance for 1 Zone")
+                          : QCoreApplication::translate("Mullion::Undo", "Update Appearance for %n Zones", nullptr,
+                                                        zoneIds.count()),
+                      parent)
     , m_zoneIds(zoneIds)
     , m_propertyName(propertyName)
     , m_oldValues(oldValues)
@@ -58,9 +59,10 @@ BatchUpdateColorCommand::BatchUpdateColorCommand(QPointer<ZoneManager> zoneManag
                                                  const QString& newColor, const QString& text, QUndoCommand* parent)
     : BaseZoneCommand(
           zoneManager,
-          text.isEmpty()
-              ? QCoreApplication::translate("Mullion::Undo", "Update Color for %1 Zones").arg(zoneIds.count())
-              : text,
+          !text.isEmpty() ? text
+              : zoneIds.count() == 1
+              ? QCoreApplication::translate("Mullion::Undo", "Update Color for 1 Zone")
+              : QCoreApplication::translate("Mullion::Undo", "Update Color for %n Zones", nullptr, zoneIds.count()),
           parent)
     , m_zoneIds(zoneIds)
     , m_colorType(colorType)
