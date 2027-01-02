@@ -56,28 +56,28 @@ set(MULLION_DEPS phosphor-libs phosphor-engine-libs phosphor-components branding
 # The phosphor-libs commit (LGPL-2.1-or-later, phosphorworks/phosphor-libs)
 # Mullion builds against. A commit, not a release, so VERSION is
 # the commit hash.
-set(MULLION_DEP_phosphor-libs_VERSION "d917be9b9d98de7bde53e11567b045247af158e7")
-set(MULLION_DEP_phosphor-libs_URL "${PHOSPHOR_FORGE}/phosphor-libs/archive/d917be9b9d98de7bde53e11567b045247af158e7.tar.gz")
-set(MULLION_DEP_phosphor-libs_FILE "phosphor-libs-d917be9b9d98de7bde53e11567b045247af158e7.tar.gz")
-set(MULLION_DEP_phosphor-libs_SHA256 "9b3f143d12986f4fdcb0e2e47ad4bfadc0a806da55a60e1aac69435ea176d992")
+set(MULLION_DEP_phosphor-libs_VERSION "85bf7c428dbd424fa32dc7ab6123ae662d93b9ae")
+set(MULLION_DEP_phosphor-libs_URL "${PHOSPHOR_FORGE}/phosphor-libs/archive/85bf7c428dbd424fa32dc7ab6123ae662d93b9ae.tar.gz")
+set(MULLION_DEP_phosphor-libs_FILE "phosphor-libs-85bf7c428dbd424fa32dc7ab6123ae662d93b9ae.tar.gz")
+set(MULLION_DEP_phosphor-libs_SHA256 "7594934f61f3f002ea8ee2f7402eee2cf1ae92fecbc95cc5db189463da43af32")
 
 # The phosphor-engine-libs commit (LGPL-2.1-or-later,
 # phosphorworks/phosphor-engine-libs): PhosphorPlacementIpc, PhosphorZones and
 # PhosphorEngine. Added as a subproject after phosphor-libs so it builds on
 # this tree's phosphor-libs.
-set(MULLION_DEP_phosphor-engine-libs_VERSION "d3ab92d82bfb11c2be819162bbbebdd29536d94b")
-set(MULLION_DEP_phosphor-engine-libs_URL "${PHOSPHOR_FORGE}/phosphor-engine-libs/archive/d3ab92d82bfb11c2be819162bbbebdd29536d94b.tar.gz")
-set(MULLION_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-d3ab92d82bfb11c2be819162bbbebdd29536d94b.tar.gz")
-set(MULLION_DEP_phosphor-engine-libs_SHA256 "3ba38e77a2ca4174b81dbc5b8e91df955f73e93d84ba903071abd8ed2f6bd6cb")
+set(MULLION_DEP_phosphor-engine-libs_VERSION "4ac595ae147d8e621e6a861b144dde82a32e33ca")
+set(MULLION_DEP_phosphor-engine-libs_URL "${PHOSPHOR_FORGE}/phosphor-engine-libs/archive/4ac595ae147d8e621e6a861b144dde82a32e33ca.tar.gz")
+set(MULLION_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-4ac595ae147d8e621e6a861b144dde82a32e33ca.tar.gz")
+set(MULLION_DEP_phosphor-engine-libs_SHA256 "67f88e9f263f135dd9b11c06e281fb77eb83e368a3ab0da65565eac8cf71534b")
 
 # The phosphor-components commit (LGPL-2.1-or-later,
 # phosphorworks/phosphor-components): Phosphor.Design and Phosphor.Components
 # QML modules. Added as a subproject after phosphor-libs so it builds on this
 # tree's phosphor-libs.
-set(MULLION_DEP_phosphor-components_VERSION "a9abc27545e5c7161d13715d4949b79741b94cc1")
-set(MULLION_DEP_phosphor-components_URL "${PHOSPHOR_FORGE}/phosphor-components/archive/a9abc27545e5c7161d13715d4949b79741b94cc1.tar.gz")
-set(MULLION_DEP_phosphor-components_FILE "phosphor-components-a9abc27545e5c7161d13715d4949b79741b94cc1.tar.gz")
-set(MULLION_DEP_phosphor-components_SHA256 "908bdf3e35b445e710cddadf8aae24e855436650a6184e1348417e876174ee36")
+set(MULLION_DEP_phosphor-components_VERSION "58f134730328bf25e4308ace24780850c5114013")
+set(MULLION_DEP_phosphor-components_URL "${PHOSPHOR_FORGE}/phosphor-components/archive/58f134730328bf25e4308ace24780850c5114013.tar.gz")
+set(MULLION_DEP_phosphor-components_FILE "phosphor-components-58f134730328bf25e4308ace24780850c5114013.tar.gz")
+set(MULLION_DEP_phosphor-components_SHA256 "8f9187eaa29539601f68429ed2eca44c5d304516af959865cfcad5a50c8beb9b")
 
 # The suite's branding release (CC-BY-SA-4.0, phosphorworks/branding):
 # Mullion's icon, installed from it with its cmake/PhosphorBranding.cmake.
